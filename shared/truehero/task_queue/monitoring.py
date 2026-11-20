@@ -11,8 +11,10 @@ from typing import TYPE_CHECKING, Any, Callable, Optional
 
 import redis
 
+from truehero.settings import queue_key_prefix
+
 if TYPE_CHECKING:
-    from sscd.task_queue.types import TaskRecord
+    from truehero.task_queue.types import TaskRecord
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +23,7 @@ class QueueMonitor:
     def __init__(self, client: redis.Redis, name: str) -> None:
         self.client = client
         self.name = name
-        self.prefix = "sscd:" + name
+        self.prefix = queue_key_prefix(name)
         self.stream = self.prefix + ":stream"
 
     def publish(

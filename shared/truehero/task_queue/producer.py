@@ -10,9 +10,9 @@ from typing import Optional
 
 import redis
 
-from sscd.settings import QueueSettings
-from sscd.task_queue.monitoring import QueueMonitor
-from sscd.task_queue.types import JOB_TTL_SECONDS, TERMINAL_STATES, TaskRecord
+from truehero.settings import QueueSettings, queue_key_prefix
+from truehero.task_queue.monitoring import QueueMonitor
+from truehero.task_queue.types import JOB_TTL_SECONDS, TERMINAL_STATES, TaskRecord
 
 
 class TaskProducer:
@@ -37,7 +37,7 @@ class TaskProducer:
             health_check_interval=30,
         )
         self._owns_client = client is None
-        self.prefix = "sscd:" + name
+        self.prefix = queue_key_prefix(name)
         self.stream = self.prefix + ":stream"
         self.monitor = QueueMonitor(self.client, name)
         self._stop = threading.Event()

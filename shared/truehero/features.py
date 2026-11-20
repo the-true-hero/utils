@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, StringConstraints
 
-from sscd.schemas import FeatureVector, ImageID, ModelID
+from truehero.schemas import FeatureVector, ImageID, ModelID
 
 
 class ImageReference(BaseModel):

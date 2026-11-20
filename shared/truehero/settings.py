@@ -39,6 +39,10 @@ def boolean(name: str, default: bool = False) -> bool:
     return value in {"1", "true"}
 
 
+def queue_key_prefix(name: str) -> str:
+    return f"{text('REDIS_KEY_PREFIX', 'truehero')}:{name}"
+
+
 @dataclass(frozen=True)
 class QueueSettings:
     redis_url: str
@@ -46,7 +50,7 @@ class QueueSettings:
 
     @classmethod
     def from_env(cls) -> QueueSettings:
-        return cls(text("REDIS_URL"), text("SSCD_DEVICE", "n/a"))
+        return cls(text("REDIS_URL"), text("TRUEHERO_DEVICE", "n/a"))
 
 
 @dataclass(frozen=True)

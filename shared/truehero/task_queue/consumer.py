@@ -18,8 +18,8 @@ from typing import Any, Callable, Optional
 
 import redis
 
-from sscd.task_queue.producer import TaskProducer
-from sscd.task_queue.types import (
+from truehero.task_queue.producer import TaskProducer
+from truehero.task_queue.types import (
     JOB_TTL_SECONDS,
     TERMINAL_STATES,
     TaskHandler,
