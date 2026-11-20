@@ -60,7 +60,7 @@ class DeviceMetricsCollector:
             )
         command = [
             executable,
-            "--query-gpu=index,name,utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw",
+            "--query-gpu=index,name,utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw,uuid",
             "--format=csv,noheader,nounits",
         ]
         try:
@@ -69,13 +69,14 @@ class DeviceMetricsCollector:
             )
             devices = []
             for row in csv.reader(io.StringIO(result.stdout), skipinitialspace=True):
-                if len(row) < 7:
+                if len(row) < 8:
                     continue
                 number = lambda value: (
                     None
                     if value.strip().upper() in {"N/A", "NA", "[NOT SUPPORTED]", ""}
                     else float(value)
                 )
+                uuid = row[7].strip()
                 devices.append(
                     {
                         "index": int(row[0]),
@@ -85,6 +86,7 @@ class DeviceMetricsCollector:
                         "memory_total_bytes": int(float(row[4]) * 1024**2),
                         "temperature_c": number(row[5]),
                         "power_watts": number(row[6]),
+                        "uuid": uuid if uuid.startswith("GPU-") else None,
                     }
                 )
             return devices, None

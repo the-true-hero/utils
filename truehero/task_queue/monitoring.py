@@ -25,6 +25,7 @@ class QueueMonitor:
         self.name = name
         self.prefix = queue_key_prefix(name)
         self.stream = self.prefix + ":stream"
+        self.node = os.environ.get("WORKER_NODE", "").strip()
 
     def publish(
         self,
@@ -55,6 +56,8 @@ class QueueMonitor:
             telemetry=telemetry,
             metadata=metadata,
         )
+        if self.node:
+            value["node"] = self.node
         self.client.hset(
             self.prefix + ":workers", consumer, json.dumps(value, separators=(",", ":"))
         )
