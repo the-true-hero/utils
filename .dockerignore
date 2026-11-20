@@ -1,0 +1,6 @@
+**
+!pyproject.toml
+!truehero/
+!truehero/*.py
+!truehero/task_queue/
+!truehero/task_queue/*.py
