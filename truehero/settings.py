@@ -50,7 +50,7 @@ class QueueSettings:
 
     @classmethod
     def from_env(cls) -> QueueSettings:
-        return cls(text("REDIS_URL"), text("TRUEHERO_DEVICE", "n/a"))
+        return cls(text("REDIS_URL"), text("DEVICE", "n/a"))
 
 
 @dataclass(frozen=True)
